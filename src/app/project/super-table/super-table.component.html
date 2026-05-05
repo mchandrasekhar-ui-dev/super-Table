@@ -1,0 +1,57 @@
+<p-table
+  [value]="data"
+  [paginator]="config.paginator"
+  [rows]="config.rows || 10"
+  [rowsPerPageOptions]="config.rowsPerPageOptions || [10,20,50]"
+  [sortMode]="config.sortMode || 'single'"
+  [scrollable]="config.scrollable"
+  [scrollHeight]="config.scrollHeight"
+  [loading]="config.loading"
+  [selectionMode]="config.selectionMode"
+  [(selection)]="selectedRows"
+  [dataKey]="config.dataKey"
+  [reorderableColumns]="config.reorderableColumns"
+  [resizableColumns]="config.resizableColumns"
+
+  (onPage)="handlePage($event)"
+  (onSort)="handleSort($event)"
+  (onFilter)="handleFilter($event)"
+  (onSelectionChange)="handleSelection($event)"
+>
+
+  <!-- HEADER -->
+  <ng-template pTemplate="header">
+    <tr>
+      <th *ngFor="let col of config.columns"
+          [pSortableColumn]="col.sortable ? col.field : null">
+        {{ col.header }}
+
+        <p-sortIcon *ngIf="col.sortable" [field]="col.field"></p-sortIcon>
+
+        <p-columnFilter *ngIf="col.filter"
+          [field]="col.field"
+          display="menu">
+        </p-columnFilter>
+      </th>
+    </tr>
+  </ng-template>
+
+  <!-- BODY -->
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td *ngFor="let col of config.columns">
+        {{ row[col.field] }}
+      </td>
+    </tr>
+  </ng-template>
+
+  <!-- EMPTY -->
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td [attr.colspan]="config.columns.length">
+        No data available
+      </td>
+    </tr>
+  </ng-template>
+
+</p-table>

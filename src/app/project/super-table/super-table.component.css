@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+::ng-deep .p-datatable {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+::ng-deep .p-datatable-tbody > tr:nth-child(even) {
+  background: var(--surface-100);
+}
+
+::ng-deep .p-datatable-thead > tr > th {
+  font-weight: 600;
+}
